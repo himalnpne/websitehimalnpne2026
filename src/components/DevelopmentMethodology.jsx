@@ -26,7 +26,7 @@ export default function DevelopmentMethodology(){
         <div className="v10-flow-connector" aria-hidden="true"><svg preserveAspectRatio="none" viewBox="0 0 1000 80"><path d="M60 40H935" stroke="currentColor" strokeWidth="1.4" fill="none"/><path d="m923 30 14 10-14 10" stroke="currentColor" strokeWidth="1.4" fill="none"/>{seen&&!reduce&&<motion.path d="M60 40H935" stroke="var(--red)" strokeWidth="2.2" fill="none" initial={{pathLength:0}} animate={{pathLength:1}} transition={{duration:2.1,delay:.1}}/>}</svg></div>
         {steps.map((s,i)=><button key={s.id} className={`v10-flow-node ${i===active?'is-selected':''}`} onClick={()=>setActive(i)} type="button" aria-pressed={i===active} aria-label={`Show ${s.name} phase`}>
             <span className="v10-flow-glyph"><span className="v10-flow-glyph-inner">{i===active?<span className="v10-flow-live"/>:s.id}</span></span>
-            <span className="v10-flow-name">{s.name}</span><span className="v10-flow-label">{s.chip}</span>
+            <span className="v10-flow-text"><span className="v10-flow-name">{s.name}</span><span className="v10-flow-label">{s.chip}</span></span>
           </button>)}
       </div>
       <div className="v10-flow-loop"><svg viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true"><path d="M744 3V32Q744 57 716 57H80Q48 57 48 30V14" fill="none" stroke="currentColor" strokeWidth="1.7" strokeDasharray="5 7"/><path d="m39 24 9-12 9 12" fill="none" stroke="currentColor" strokeWidth="1.7"/></svg><span>ITERATE ↺</span></div>
